@@ -19,3 +19,8 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # The tag is the Rust version, which rust-toolchain.toml pins.
+      - dependency-name: dtolnay/rust-toolchain
+      # Pinned to the Stellar CLI version in the spec.
+      - dependency-name: stellar/stellar-cli

@@ -53,4 +53,6 @@ Choices made while building VaultKit, with the reason for each. Newest decisions
 ## Process
 
 34. **Testnet only, unaudited**, said in the README, the app banner and `deployments/testnet.json`.
-35. **Publishing waits for approval.** Packages and crates are prepared but not published; the repository is not public yet.
+35. **Publishing waits for approval.** The maintainers approved publishing on 2026-12-22.
+36. **Releases run in GitHub Actions.** Registry tokens live only in repository secrets and are never handled by people or tools outside the workflow; the release re-runs CI before publishing and skips versions already on the registry.
+37. **Dependabot ignores `dtolnay/rust-toolchain` and `stellar/stellar-cli`.** Their tags are tool versions pinned on purpose, not action versions.

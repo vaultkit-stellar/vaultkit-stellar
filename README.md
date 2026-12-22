@@ -179,7 +179,7 @@ Contract tests that load wasm need `stellar contract build` first.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Starter issues with context, files and test plans are written up in [docs/issues](docs/issues) and will be opened as [GitHub issues](https://github.com/vaultkit-stellar/vaultkit-stellar/issues). Please follow the [code of conduct](CODE_OF_CONDUCT.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). Starter issues with context, files and test plans are open as [GitHub issues](https://github.com/vaultkit-stellar/vaultkit-stellar/issues) and mirrored in [docs/issues](docs/issues). Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Licence
 

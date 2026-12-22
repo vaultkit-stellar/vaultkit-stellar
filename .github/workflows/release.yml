@@ -1,0 +1,64 @@
+name: Release
+
+# Publishes the Rust crates to crates.io and the npm packages to npm.
+# Run by hand from the Actions tab. Needs repository secrets
+# CARGO_REGISTRY_TOKEN and NPM_TOKEN. Versions already published are skipped.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # npm provenance
+
+jobs:
+  checks:
+    uses: ./.github/workflows/ci.yml
+
+  crates:
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@1.93.0
+      - name: Publish crates in dependency order
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: |
+          version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name=="vault-math") | .version')
+          for crate in vault-math vaultkit-strategy-interface vault-conformance; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -A "vaultkit-release (github actions)" "https://crates.io/api/v1/crates/$crate/$version")
+            if [ "$code" = "200" ]; then
+              echo "$crate $version is already published, skipping"
+            else
+              cargo publish -p "$crate"
+            fi
+          done
+
+  npm:
+    needs: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @vaultkit-stellar/sdk --filter @vaultkit-stellar/cli run build
+      - name: Publish packages (SDK first)
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: "true"
+        run: |
+          for pkg in sdk cli; do
+            name="@vaultkit-stellar/$pkg"
+            version=$(jq -r .version "packages/$pkg/package.json")
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is already published, skipping"
+            else
+              pnpm --filter "$name" publish --access public --no-git-checks
+            fi
+          done
