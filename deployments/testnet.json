@@ -56,5 +56,19 @@
     "demo_invest": "d1b38036d2dfe702e43fa2dca8d28a4ce2e3a37378f35232f2418dc6cffcea5a",
     "demo_fund_stream": "710c907e95b67e9ad1383a3f9cf0829455aa4f7ec8093ce11c7a35deb4b2d668",
     "demo_sync": "03a9b56858da431042219ef034376d52e11880c23d33f93655fd29c76de944b8"
+  },
+  "uiFlow": {
+    "description": "Live end-to-end test through the web app (apps/web/e2e/live.spec.ts) with a fresh Friendbot account: create vault with stream strategy, deposit 100 XLM, invest 80, fund 10 XLM of rewards over one day, wait 60 s, sync, withdraw everything.",
+    "ranAt": "2026-12-22T10:03:07Z",
+    "vault": "CASUUALWIYOTHNOV26OWZWJ64E4ROS5WW47DHAD4QVI76DHIW23FHIEY",
+    "depositedStroops": "1000000000",
+    "withdrawnStroops": "1000081021",
+    "transactions": {
+      "create_vault": "9a4813ca38502bb2ac085f80986e2db546fc240917945992e039973d3822542e",
+      "deposit": "02dd8d7c714620ec7ad321caa6198723a439fd98a04e6435293a09c5f00085fe",
+      "invest": "fa3e35278c2642774d9e213bfd6b3fb533482b2f8022ca14efc60456f2a9703b",
+      "sync": "ed962a00caad43b3571964cf7a14befd6dae341a0d1356e1cdf45664a55aa317",
+      "withdraw_all": "c6277cb3893a90376d161e26e24c733b5101452ed59e5561d048488e16f6f416"
+    }
   }
 }

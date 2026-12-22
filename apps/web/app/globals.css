@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #eefbf7;
+  --color-brand-100: #d5f5ea;
+  --color-brand-500: #0f9f7a;
+  --color-brand-600: #0b8466;
+  --color-brand-700: #0a6a53;
+  --color-ink: #0f172a;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  @apply bg-slate-50 text-ink antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+.prose-vk h2 {
+  @apply mt-10 mb-3 text-xl font-semibold;
+}
+.prose-vk h3 {
+  @apply mt-6 mb-2 font-semibold;
+}
+.prose-vk p,
+.prose-vk li {
+  @apply leading-7 text-slate-700;
+}
+.prose-vk ul {
+  @apply list-disc pl-6 space-y-1;
+}
+.prose-vk code {
+  @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-sm;
+}
+.prose-vk pre {
+  @apply overflow-x-auto rounded-lg bg-slate-900 p-4 text-sm text-slate-100;
+}
+.prose-vk pre code {
+  @apply bg-transparent p-0 text-slate-100;
+}
+.prose-vk a {
+  @apply text-brand-700 underline;
+}
