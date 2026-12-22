@@ -104,3 +104,11 @@ describe("runChecks", () => {
     expect(failures(r)).toEqual(["address"]);
   });
 });
+
+describe("EMPTY_ACCOUNT", () => {
+  it("is derived from the documented fixed seed", async () => {
+    const { Keypair } = await import("@stellar/stellar-sdk");
+    const { EMPTY_ACCOUNT } = await import("../src/checker.js");
+    expect(Keypair.fromRawEd25519Seed(Buffer.alloc(32, 0x56)).publicKey()).toBe(EMPTY_ACCOUNT);
+  });
+});

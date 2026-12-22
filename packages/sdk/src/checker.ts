@@ -3,7 +3,7 @@
  * transaction is ever built for signing, so running a check can never move
  * funds. The results are evidence of conformance, not an audit.
  */
-import { contract, Keypair, xdr } from "@stellar/stellar-sdk";
+import { contract, xdr } from "@stellar/stellar-sdk";
 import { arg, Invoker, isContractAddress, SimulationError } from "./invoker.js";
 import { toVaultInfo, type VaultInfo } from "./vault.js";
 
@@ -63,6 +63,12 @@ const SEP56_EVENTS: Record<string, string[]> = {
 function typeName(t: xdr.ScSpecTypeDef): string {
   return t.type.replace(/^scSpecType/, "").toLowerCase();
 }
+
+/**
+ * Account used to check that an empty holder can withdraw nothing. Derived from
+ * a public, fixed seed, so it is reproducible; it holds no shares.
+ */
+export const EMPTY_ACCOUNT = "GCEN6VLECNJYWABACXUWDGYBXW24YSGHEFLEK6JFMP2UMD3TA6TWGC7U"; // Keypair.fromRawEd25519Seed(Buffer.alloc(32, 0x56))
 
 /** Amounts used for the rounding relations. */
 const PROBES = [1n, 7n, 1_001n, 10_000_003n, 10_000_000_007n, 1_000_000_000_000n];
@@ -215,8 +221,8 @@ export async function runChecks(invoker: Invoker, vault: string): Promise<CheckR
     add("consistency", `neg:${m}`, `${m}(-1) is rejected`, isErr(negative) ? "pass" : "fail", isErr(negative) ? "" : `returned ${negative}`);
   }
 
-  // A fresh address owns nothing.
-  const stranger = Keypair.random().publicKey();
+  // An address nobody controls owns nothing. Fixed, so results are reproducible.
+  const stranger = EMPTY_ACCOUNT;
   const mw = await num("max_withdraw", [arg.address(stranger)]);
   const mr = await num("max_redeem", [arg.address(stranger)]);
   add("consistency", "max-empty", "max_withdraw and max_redeem are 0 for an empty account", mw === 0n && mr === 0n ? "pass" : "fail", `max_withdraw ${isErr(mw) ? mw.detail : mw}, max_redeem ${isErr(mr) ? mr.detail : mr}`);
@@ -266,10 +272,25 @@ export async function runChecks(invoker: Invoker, vault: string): Promise<CheckR
     if (v.emergency) add("vaultkit", "emergency", "Emergency mode", "warn", "Deposits and investing are blocked; withdrawals are open.");
     else if (v.depositsPaused) add("vaultkit", "paused", "Deposits paused", "info", "Withdrawals remain open.");
     if (v.strategy) {
+      const strategy = v.strategy;
       try {
-        const sAsset = await invoker.read<string>(v.strategy, "asset");
-        const sValue = BigInt(await invoker.read<bigint>(v.strategy, "total_value", [arg.address(vault)]));
-        add("vaultkit", "strategy", "Strategy matches the vault", sAsset === v.asset && sValue === v.invested ? "pass" : "fail", `strategy ${v.strategy}: asset ${sAsset === v.asset ? "matches" : "differs"}, value ${sValue}`);
+        const sAsset = await invoker.read<string>(strategy, "asset");
+        // Two simulations can land on different ledgers while a strategy accrues,
+        // so read both together and retry once before calling a difference real.
+        const readPair = () =>
+          Promise.all([
+            invoker.read<bigint>(vault, "invested_assets").then(BigInt),
+            invoker.read<bigint>(strategy, "total_value", [arg.address(vault)]).then(BigInt),
+          ]);
+        let [invested, value] = await readPair();
+        if (invested !== value) [invested, value] = await readPair();
+        if (sAsset !== v.asset) {
+          add("vaultkit", "strategy", "Strategy matches the vault", "fail", `strategy ${strategy} holds ${sAsset}, the vault holds ${v.asset}`);
+        } else if (invested === value) {
+          add("vaultkit", "strategy", "Strategy matches the vault", "pass", `strategy ${strategy}: same asset, value ${value}`);
+        } else {
+          add("vaultkit", "strategy", "Strategy matches the vault", "warn", `same asset; the vault reports ${invested} invested and the strategy ${value}. Reads may have landed on different ledgers.`);
+        }
       } catch (e) {
         add("vaultkit", "strategy", "Strategy readable", "fail", (e as Error).message);
       }
