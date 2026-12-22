@@ -13,7 +13,6 @@ import { Button, Card } from "./ui";
 function ActionForm({
   label,
   help,
-  placeholder,
   button,
   variant = "secondary",
   validate,
@@ -23,7 +22,6 @@ function ActionForm({
 }: {
   label: string;
   help?: ReactNode;
-  placeholder?: string;
   button: string;
   variant?: "secondary" | "danger" | "primary";
   validate?: (v: string) => string | null;
@@ -57,7 +55,6 @@ function ActionForm({
             id={id}
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            placeholder={placeholder}
             aria-invalid={Boolean(error)}
             className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 text-sm"
           />
@@ -109,7 +106,6 @@ export function ManagePanel({ vaultId, info, code, onDone }: { vaultId: string; 
               <ActionForm
                 label={`Invest (${code})`}
                 help={`Moves idle assets into the strategy. Up to ${formatAmount(maxInvest, ad, 4)} ${code} keeps ${info.minIdleBps / 100}% idle.`}
-                placeholder="0.0"
                 button="Invest"
                 validate={amount}
                 prepare={(v) => vault.prepareInvest(address!, parseAmount(v, ad))}
@@ -118,7 +114,6 @@ export function ManagePanel({ vaultId, info, code, onDone }: { vaultId: string; 
               <ActionForm
                 label={`Divest (${code})`}
                 help={`Pulls assets back from the strategy. ${formatAmount(info.invested, ad, 4)} ${code} is invested.`}
-                placeholder="0.0"
                 button="Divest"
                 validate={amount}
                 prepare={(v) => vault.prepareDivest(address!, parseAmount(v, ad))}
@@ -141,7 +136,6 @@ export function ManagePanel({ vaultId, info, code, onDone }: { vaultId: string; 
                 <ActionForm
                   label="Propose a strategy"
                   help={`Contract address of the new strategy, or "none" to remove it. ${info.totalSupply === 0n ? "The vault is empty, so it applies at once." : `Depositors get ${formatDuration(info.strategyDelay)} to react before it can be accepted.`}`}
-                  placeholder="C… or none"
                   button="Propose"
                   validate={(v) => (v.trim().toLowerCase() === "none" || isContractAddress(v) ? null : "Enter a contract address (C…) or none.")}
                   prepare={(v) => vault.prepareProposeStrategy(address!, v.trim().toLowerCase() === "none" ? null : v.trim())}
@@ -151,7 +145,6 @@ export function ManagePanel({ vaultId, info, code, onDone }: { vaultId: string; 
               <ActionForm
                 label={`Deposit cap (${code})`}
                 help={`Now ${isNoCap(info.depositCap) ? "no cap" : `${formatAmount(info.depositCap, ad)} ${code}`}. Enter "none" for no cap.`}
-                placeholder="100000 or none"
                 button="Set cap"
                 validate={(v) => (v.trim().toLowerCase() === "none" ? null : amount(v))}
                 prepare={(v) => vault.prepareSetDepositCap(address!, v.trim().toLowerCase() === "none" ? I128_MAX : parseAmount(v, ad))}
@@ -167,8 +160,7 @@ export function ManagePanel({ vaultId, info, code, onDone }: { vaultId: string; 
               />}
               <ActionForm
                 label="Manager"
-                help="Account that may invest and divest."
-                placeholder="G… or C…"
+                help="Account (G… or C… address) that may invest and divest."
                 button="Set manager"
                 validate={(v) => (isValidAddress(v) ? null : "Not a valid Stellar address.")}
                 prepare={(v) => vault.prepareSetManager(address!, v.trim())}
@@ -177,7 +169,6 @@ export function ManagePanel({ vaultId, info, code, onDone }: { vaultId: string; 
               <ActionForm
                 label="Minimum idle (%)"
                 help={`Share of assets kept in the vault for withdrawals. Now ${info.minIdleBps / 100}%.`}
-                placeholder="10"
                 button="Set"
                 validate={(v) => (/^\d+(\.\d{1,2})?$/.test(v.trim()) && Number(v) <= 100 ? null : "Enter a percentage between 0 and 100.")}
                 prepare={(v) => vault.prepareSetMinIdleBps(address!, Math.round(Number(v) * 100))}
@@ -186,7 +177,6 @@ export function ManagePanel({ vaultId, info, code, onDone }: { vaultId: string; 
               <ActionForm
                 label="Strategy delay (hours)"
                 help={`Now ${formatDuration(info.strategyDelay)}. It can only grow, up to 30 days.`}
-                placeholder="48"
                 button="Set"
                 validate={(v) => (/^\d+$/.test(v.trim()) && BigInt(v) * 3600n > info.strategyDelay && Number(v) <= 720 ? null : "Enter whole hours, longer than now and at most 720.")}
                 prepare={(v) => vault.prepareSetStrategyDelay(address!, BigInt(v.trim()) * 3600n)}

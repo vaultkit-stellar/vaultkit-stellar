@@ -163,7 +163,6 @@ export function DepositWithdraw({ vaultId, info, code, onDone }: { vaultId: stri
                 autoComplete="off"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                placeholder="0.0"
                 aria-invalid={Boolean(validation)}
                 aria-describedby={`${inputId}-help`}
                 className="w-full min-w-0 rounded-lg border border-slate-300 px-3 py-2 tabular-nums"

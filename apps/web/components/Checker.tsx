@@ -70,14 +70,14 @@ export function Checker() {
             <label htmlFor={inputId} className="mb-1 block text-sm font-medium">
               Vault contract address
             </label>
-            <input id={inputId} value={input} onChange={(e) => setInput(e.target.value)} placeholder="C…" className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm" />
+            <input id={inputId} value={input} onChange={(e) => setInput(e.target.value)} className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm" />
           </div>
           <Button type="submit" disabled={running}>
             {running ? "Checking…" : "Run checks"}
           </Button>
         </form>
         <p className="mt-2 text-sm text-slate-500">
-          Try the demo vault:{" "}
+          Contract addresses start with C. Try the demo vault:{" "}
           <button type="button" className="font-mono underline" onClick={() => setInput(DEMO_VAULT)}>
             {DEMO_VAULT.slice(0, 8)}…
           </button>

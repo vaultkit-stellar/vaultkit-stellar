@@ -208,7 +208,7 @@ export function CreateWizard() {
                   help="The wizard reads the token's symbol and decimals before you continue. The app's amount inputs assume the decimals it reads."
                   error={assetError ?? (d.customAsset && !isContractAddress(d.customAsset) ? "Enter a contract address starting with C." : null)}
                 >
-                  <input id={ids.custom} value={d.customAsset} onChange={(e) => { set({ customAsset: e.target.value }); setAssetError(null); }} className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm" placeholder="C…" />
+                  <input id={ids.custom} value={d.customAsset} onChange={(e) => { set({ customAsset: e.target.value }); setAssetError(null); }} className="w-full rounded-lg border border-slate-300 px-3 py-2 font-mono text-sm" />
                 </Field>
               )}
             </fieldset>
@@ -216,11 +216,11 @@ export function CreateWizard() {
 
           {step === 1 && (
             <>
-              <Field id={ids.name} label="Vault name" help="Shown in wallets as the share token's name. Up to 64 bytes." error={nameError || null}>
-                <input id={ids.name} value={d.name} onChange={(e) => set({ name: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2" placeholder={`My ${d.assetCode} vault`} />
+              <Field id={ids.name} label="Vault name" help={`Shown in wallets as the share token's name, for example "My ${d.assetCode} vault". Up to 64 bytes.`} error={nameError || null}>
+                <input id={ids.name} value={d.name} onChange={(e) => set({ name: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2" />
               </Field>
               <Field id={ids.symbol} label="Share symbol" help="Short ticker for the share token, for example vkXLM. Up to 16 bytes." error={symbolError || null}>
-                <input id={ids.symbol} value={d.symbol} onChange={(e) => set({ symbol: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2" placeholder={`vk${d.assetCode}`} />
+                <input id={ids.symbol} value={d.symbol} onChange={(e) => set({ symbol: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2" />
               </Field>
             </>
           )}
@@ -228,7 +228,7 @@ export function CreateWizard() {
           {step === 2 && (
             <>
               <Field id={ids.cap} label={`Deposit cap in ${d.assetCode} (optional)`} help="Total assets the vault accepts. Leave empty for no cap. A cap limits how much is at risk while a new vault is unproven; you can change it later." error={capError}>
-                <input id={ids.cap} inputMode="decimal" value={d.cap} onChange={(e) => set({ cap: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2" placeholder="No cap" />
+                <input id={ids.cap} inputMode="decimal" value={d.cap} onChange={(e) => set({ cap: e.target.value })} className="w-full rounded-lg border border-slate-300 px-3 py-2" />
               </Field>
               <fieldset>
                 <legend className="mb-2 text-sm font-medium">Decimals offset (inflation attack protection)</legend>

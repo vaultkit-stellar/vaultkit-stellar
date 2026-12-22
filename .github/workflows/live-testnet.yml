@@ -1,0 +1,39 @@
+name: Live testnet
+
+# Runs against real Stellar testnet, so it is kept out of pull request CI.
+# No secrets are needed: the test creates and funds a fresh key with Friendbot.
+on:
+  schedule:
+    - cron: "37 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    name: Create, deposit, earn, withdraw on testnet
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @vaultkit-stellar/sdk --filter @vaultkit-stellar/cli build
+      - name: Check the deployed demo vaults
+        run: |
+          for vault in $(node -e 'for (const v of require("./deployments/testnet.json").contracts.vaults) console.log(v.address)'); do
+            node packages/cli/dist/cli.js "$vault"
+          done
+      - run: pnpm --filter web exec playwright install --with-deps chromium
+      - run: pnpm --filter web exec playwright test --project=live --trace off
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report-live
+          path: apps/web/playwright-report
+          retention-days: 7
