@@ -4,6 +4,7 @@ description = "Reusable SEP-56 conformance test kit: run it against your Soroban
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 rust-version.workspace = true
 keywords = ["stellar", "soroban", "sep-56", "vault", "testing"]
 categories = ["development-tools::testing", "cryptography::cryptocurrencies"]

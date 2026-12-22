@@ -2,7 +2,7 @@
 
 Safe tokenized vaults for Stellar: SEP-56 vault contracts with pluggable strategies, a conformance kit, a read-only checker, a TypeScript SDK and a web app. **Testnet, unaudited.**
 
-[![Licence: MIT](https://img.shields.io/badge/licence-MIT-green.svg)](LICENSE)
+[![CI](https://github.com/vaultkit-stellar/vaultkit-stellar/actions/workflows/ci.yml/badge.svg)](https://github.com/vaultkit-stellar/vaultkit-stellar/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green.svg)](LICENSE)
 
 > **Status: testnet, unaudited.** Do not use VaultKit with real funds. No audit has been done. The demo vault's yield is a reward stream paid by a sponsor, not lending income.
 
@@ -52,7 +52,7 @@ VaultKit uses OpenZeppelin's library for the share token (SEP-41) and its tests 
 Requirements: Rust 1.93 (installed by `rust-toolchain.toml`), [Stellar CLI](https://developers.stellar.org/docs/tools/cli) 30.1.0, Node 22.12+ and pnpm 10.
 
 ```bash
-git clone <this repository> vaultkit && cd vaultkit
+git clone https://github.com/vaultkit-stellar/vaultkit-stellar.git vaultkit && cd vaultkit
 ```
 
 ```bash
@@ -179,7 +179,7 @@ Contract tests that load wasm need `stellar contract build` first.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Starter issues with context, files and test plans are written up in [docs/issues](docs/issues). Please follow the [code of conduct](CODE_OF_CONDUCT.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). Starter issues with context, files and test plans are written up in [docs/issues](docs/issues) and will be opened as [GitHub issues](https://github.com/vaultkit-stellar/vaultkit-stellar/issues). Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Licence
 

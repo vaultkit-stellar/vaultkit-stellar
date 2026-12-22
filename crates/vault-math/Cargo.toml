@@ -4,6 +4,7 @@ description = "Share and asset conversion maths for tokenized vaults (SEP-56 / E
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 rust-version.workspace = true
 keywords = ["stellar", "soroban", "vault", "sep-56", "no-std"]
 categories = ["no-std", "mathematics"]

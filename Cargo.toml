@@ -12,6 +12,7 @@ members = [
 ]
 
 [workspace.package]
+repository = "https://github.com/vaultkit-stellar/vaultkit-stellar"
 edition = "2021"
 license = "MIT"
 version = "0.1.0"

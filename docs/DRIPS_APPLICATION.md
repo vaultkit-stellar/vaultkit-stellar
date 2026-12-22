@@ -23,15 +23,15 @@ _To be filled in by the maintainers._
 
 ## Supporting links (up to 10)
 
-1. Repository README (overview, comparison, quick start): `README.md`
-2. Testnet deployment record: `deployments/testnet.json`
+1. Repository README (overview, comparison, quick start): https://github.com/vaultkit-stellar/vaultkit-stellar/blob/main/README.md
+2. Testnet deployment record: https://github.com/vaultkit-stellar/vaultkit-stellar/blob/main/deployments/testnet.json
 3. Factory on Stellar Expert: https://stellar.expert/explorer/testnet/contract/CBXD7BO6N2FDKTHGWEETFGE6QTOD2RZFWCPDHAPGZTETLYKLSJLI5XII
 4. Demo XLM vault on Stellar Expert: https://stellar.expert/explorer/testnet/contract/CDOK5HV3JPLJKUWOAW6LCTQKI2U6Z4QRWXVA6ZJ57AXEV3IBVV4RC6ZX
 5. Smoke-test redeem transaction (more out than in): https://stellar.expert/explorer/testnet/tx/2df47520d13e5695d3cc1f9a448eac87ed851447db48cb8260a11dcff6d6a149
 6. Browser-test withdraw transaction: https://stellar.expert/explorer/testnet/tx/c6277cb3893a90376d161e26e24c733b5101452ed59e5561d048488e16f6f416
-7. Architecture: `docs/ARCHITECTURE.md`
-8. Design decisions: `docs/DECISIONS.md`
-9. Starter issues: `docs/issues/README.md`
-10. Conformance kit: `crates/vault-conformance/README.md`
+7. Architecture: https://github.com/vaultkit-stellar/vaultkit-stellar/blob/main/docs/ARCHITECTURE.md
+8. Design decisions: https://github.com/vaultkit-stellar/vaultkit-stellar/blob/main/docs/DECISIONS.md
+9. Starter issues: https://github.com/vaultkit-stellar/vaultkit-stellar/blob/main/docs/issues/README.md
+10. Conformance kit: https://github.com/vaultkit-stellar/vaultkit-stellar/blob/main/crates/vault-conformance/README.md
 
-Replace the relative paths with full repository URLs once the repository is public.
+The repository links work once the repository is public.
