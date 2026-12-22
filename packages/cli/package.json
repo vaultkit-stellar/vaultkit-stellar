@@ -1,0 +1,41 @@
+{
+  "name": "@vaultkit-stellar/cli",
+  "version": "0.1.0",
+  "description": "Read-only checker for deployed SEP-56 vaults on Stellar testnet. Not an audit.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "vaultkit-check": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "stellar",
+    "soroban",
+    "sep-56",
+    "vault",
+    "conformance"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@vaultkit-stellar/sdk": "workspace:*"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "@types/node": "^22.20.8",
+    "eslint": "^9.39.0",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
