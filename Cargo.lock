@@ -2201,6 +2201,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "vaultkit-strategy-interface"
+version = "0.1.0"
+dependencies = [
+ "soroban-sdk",
+]
+
+[[package]]
+name = "vaultkit-strategy-lossy"
+version = "0.1.0"
+dependencies = [
+ "soroban-sdk",
+ "vaultkit-strategy-interface",
+]
+
+[[package]]
+name = "vaultkit-strategy-stream"
+version = "0.1.0"
+dependencies = [
+ "soroban-sdk",
+ "vault-math",
+ "vaultkit-strategy-interface",
+]
+
+[[package]]
 name = "vaultkit-vault"
 version = "0.1.0"
 dependencies = [
@@ -2209,6 +2233,9 @@ dependencies = [
  "soroban-sdk",
  "stellar-tokens",
  "vault-math",
+ "vaultkit-strategy-interface",
+ "vaultkit-strategy-lossy",
+ "vaultkit-strategy-stream",
 ]
 
 [[package]]

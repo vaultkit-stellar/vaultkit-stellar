@@ -20,10 +20,9 @@ mod contract;
 mod errors;
 mod events;
 mod storage;
-mod strategy;
 
 pub use contract::{VaultContract, VaultContractClient, VaultInfo, MAX_STRATEGY_DELAY};
 pub use errors::VaultError;
 pub use events::*;
 pub use storage::{PendingStrategy, Snapshot, VaultConfig};
-pub use strategy::{StrategyClient, StrategyInterface};
+pub use vaultkit_strategy_interface::{StrategyClient, StrategyInterface};

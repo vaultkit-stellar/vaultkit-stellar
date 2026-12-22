@@ -1,3 +1,6 @@
+//! Interface between a VaultKit vault and its strategy.
+#![no_std]
+
 use soroban_sdk::{contractclient, Address, Env};
 
 /// Interface every VaultKit strategy implements.

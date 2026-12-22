@@ -1,0 +1,22 @@
+[package]
+name = "vaultkit-strategy-lossy"
+description = "Test-only VaultKit strategy that can lose money or become illiquid on command. Never deployed by the app."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+soroban-sdk = { workspace = true }
+vaultkit-strategy-interface = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }

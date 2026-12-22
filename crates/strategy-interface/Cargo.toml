@@ -1,0 +1,15 @@
+[package]
+name = "vaultkit-strategy-interface"
+description = "The strategy interface shared by VaultKit vaults and strategies."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+keywords = ["stellar", "soroban", "vault", "strategy"]
+categories = ["no-std", "wasm"]
+
+[lints]
+workspace = true
+
+[dependencies]
+soroban-sdk = { workspace = true }

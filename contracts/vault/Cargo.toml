@@ -18,8 +18,11 @@ workspace = true
 soroban-sdk = { workspace = true }
 stellar-tokens = { workspace = true }
 vault-math = { workspace = true }
+vaultkit-strategy-interface = { workspace = true }
 
 [dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }
 proptest = { workspace = true }
 oz-reference-vault = { workspace = true }
+vaultkit-strategy-stream = { workspace = true }
+vaultkit-strategy-lossy = { workspace = true }

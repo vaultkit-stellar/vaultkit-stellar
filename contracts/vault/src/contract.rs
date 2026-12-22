@@ -14,12 +14,12 @@ use stellar_tokens::{
     vault::{emit_deposit, emit_withdraw},
 };
 use vault_math::{MathError, Rounding, VaultState, MAX_OFFSET};
+use vaultkit_strategy_interface::StrategyClient;
 
 use crate::{
     errors::VaultError,
     events::*,
     storage::{self, PendingStrategy, Snapshot, VaultConfig},
-    strategy::StrategyClient,
 };
 
 /// Longest strategy change delay an admin can set: 30 days.

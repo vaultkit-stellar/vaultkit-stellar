@@ -2,6 +2,9 @@
 resolver = "2"
 members = [
     "crates/vault-math",
+    "crates/strategy-interface",
+    "contracts/strategy-stream",
+    "contracts/strategy-lossy",
     "contracts/vault",
     "contracts/oz-reference",
 ]
@@ -22,6 +25,9 @@ stellar-tokens = "=0.8.0"
 proptest = "1"
 vault-math = { path = "crates/vault-math", version = "0.1.0" }
 vaultkit-vault = { path = "contracts/vault" }
+vaultkit-strategy-interface = { path = "crates/strategy-interface", version = "0.1.0" }
+vaultkit-strategy-stream = { path = "contracts/strategy-stream" }
+vaultkit-strategy-lossy = { path = "contracts/strategy-lossy" }
 oz-reference-vault = { path = "contracts/oz-reference" }
 
 [profile.release]
