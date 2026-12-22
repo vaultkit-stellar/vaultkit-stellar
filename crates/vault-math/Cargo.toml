@@ -9,6 +9,9 @@ keywords = ["stellar", "soroban", "vault", "sep-56", "no-std"]
 categories = ["no-std", "mathematics"]
 readme = "README.md"
 
+[lints]
+workspace = true
+
 [dependencies]
 
 [dev-dependencies]
