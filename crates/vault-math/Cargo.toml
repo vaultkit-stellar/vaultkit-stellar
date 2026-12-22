@@ -1,0 +1,15 @@
+[package]
+name = "vault-math"
+description = "Share and asset conversion maths for tokenized vaults (SEP-56 / ERC-4626 style), no_std, 256-bit intermediates."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+keywords = ["stellar", "soroban", "vault", "sep-56", "no-std"]
+categories = ["no-std", "mathematics"]
+readme = "README.md"
+
+[dependencies]
+
+[dev-dependencies]
+proptest = { workspace = true }

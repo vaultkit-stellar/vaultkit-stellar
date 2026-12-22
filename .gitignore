@@ -1,0 +1,17 @@
+target/
+node_modules/
+.next/
+dist/
+out/
+coverage/
+test-snapshots/
+*.log
+.env
+.env.*
+!.env.example
+.stellar/
+.vercel/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.DS_Store
