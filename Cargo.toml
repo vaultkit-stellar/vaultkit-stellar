@@ -3,6 +3,7 @@ resolver = "2"
 members = [
     "crates/vault-math",
     "crates/strategy-interface",
+    "crates/vault-conformance",
     "contracts/strategy-stream",
     "contracts/strategy-lossy",
     "contracts/factory",
