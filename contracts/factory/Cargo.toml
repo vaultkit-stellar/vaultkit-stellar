@@ -1,0 +1,23 @@
+[package]
+name = "vaultkit-factory"
+description = "Deploys VaultKit vaults (optionally with a stream strategy) and lists them. Keeps no power over created vaults."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[lints]
+workspace = true
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+soroban-sdk = { workspace = true, features = ["testutils"] }
+vaultkit-vault = { workspace = true }
+vaultkit-strategy-stream = { workspace = true }

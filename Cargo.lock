@@ -2201,6 +2201,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "vaultkit-factory"
+version = "0.1.0"
+dependencies = [
+ "soroban-sdk",
+ "vaultkit-strategy-stream",
+ "vaultkit-vault",
+]
+
+[[package]]
 name = "vaultkit-strategy-interface"
 version = "0.1.0"
 dependencies = [

@@ -1,0 +1,60 @@
+{
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "deployedAt": "2026-12-22T06:07:30Z",
+  "status": "testnet, unaudited",
+  "accounts": {
+    "deployer": "GCGUHCEN2XY7EEJHPSXYNXV6VGPU2KRNBDSD2XFFRNFNVBHWKSTFLMIK",
+    "demoUser": "GAKRMX66JG7K2R7PGGLF7GCYZQGYOKNWTECBJ7ECEYIH65IGERZJHKYB"
+  },
+  "assets": {
+    "XLM": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "USDC": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "usdcIssuer": "GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5"
+  },
+  "wasmHashes": {
+    "vault": "2ab7c6a43935b41212472174749766c2891d3f17f296c4b80c01b020e0d437bb",
+    "strategyStream": "96e1efed5717ba4d0bb12d26f16a34eca5e81b2e2989bff6d7a496ef0f54e4f3",
+    "factory": "3a5961e9808effc0b99129ba6f1881497a7ddf604460efc47a416ef33102de3e"
+  },
+  "contracts": {
+    "factory": "CBXD7BO6N2FDKTHGWEETFGE6QTOD2RZFWCPDHAPGZTETLYKLSJLI5XII",
+    "vaults": [
+      {
+        "name": "VaultKit Demo XLM",
+        "symbol": "vkXLM",
+        "address": "CDOK5HV3JPLJKUWOAW6LCTQKI2U6Z4QRWXVA6ZJ57AXEV3IBVV4RC6ZX",
+        "asset": "XLM",
+        "strategy": "CB646RD2CAPEOTLDPGRZFNSGXIRY3QEJSPL23CH7ANJSK2KRDPDMQSKJ"
+      },
+      {
+        "name": "VaultKit Demo USDC",
+        "symbol": "vkUSDC",
+        "address": "CDKVMXBCPHWVAOGCQEWPTGR6PK5K65BOH35NLQRFAONWJ7J5GCZIWOI7",
+        "asset": "USDC",
+        "strategy": null
+      }
+    ]
+  },
+  "smokeTest": {
+    "flow": "create vault, deposit, invest, earn from stream, redeem more than deposited",
+    "depositedStroops": "1000000000",
+    "redeemedStroops": "1049999999",
+    "xlmVaultTotalAssetsAfterDemoSetup": "2500001287"
+  },
+  "transactions": {
+    "deploy_factory": "1a265bdb7c61c5d10b25335a0ca9ca04e9da8ebd769d18dcc6a5397e359e84fd",
+    "create_xlm_vault": "ccf741504e4b43d70a57cab773d430fce5ebce529f291029846ed21c9c73c331",
+    "create_usdc_vault": "5d415ea622aab7f07fdb908401f2b7b552958db0d6766b10a4d1eec0e3384628",
+    "smoke_deposit": "66ab276d670363361a59f65891ee375119e43f43a7be1de4e3d73d779ecb500c",
+    "smoke_invest": "9552db1323339c3e1d2ee65e61fda3e5c9aac315f6b7bf9e5d208c9ac4f3bf2c",
+    "smoke_fund_stream": "50e389046b0d6c5b1f71a3b9e5bcf690a6bd26ded1aac1542082744b709a3f3c",
+    "smoke_sync": "56c864f45291560d6e75bb5bd3573cadc07c7ed5ef15b14a34a1ccda73769898",
+    "smoke_redeem": "2df47520d13e5695d3cc1f9a448eac87ed851447db48cb8260a11dcff6d6a149",
+    "demo_deposit": "57a6993d379dfdfcd9f20b8dd9e175b2ffb524785cd12475046048bd9e5c5eba",
+    "demo_invest": "d1b38036d2dfe702e43fa2dca8d28a4ce2e3a37378f35232f2418dc6cffcea5a",
+    "demo_fund_stream": "710c907e95b67e9ad1383a3f9cf0829455aa4f7ec8093ce11c7a35deb4b2d668",
+    "demo_sync": "03a9b56858da431042219ef034376d52e11880c23d33f93655fd29c76de944b8"
+  }
+}
