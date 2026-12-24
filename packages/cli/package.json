@@ -47,5 +47,6 @@
   "homepage": "https://github.com/vaultkit-stellar/vaultkit-stellar#readme",
   "bugs": {
     "url": "https://github.com/vaultkit-stellar/vaultkit-stellar/issues"
-  }
+  },
+  "private": true
 }

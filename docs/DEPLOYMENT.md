@@ -46,11 +46,6 @@ The hosted demo has not been published yet; it needs the maintainers' Vercel acc
 
 ## Packages
 
-The npm packages (`@vaultkit-stellar/sdk`, `@vaultkit-stellar/cli`) and the crates (`vault-math`, `vaultkit-strategy-interface`, `vault-conformance`) are released by the **Release** workflow (`.github/workflows/release.yml`), run by hand from the Actions tab. It runs the full CI first, then publishes the crates in dependency order and the npm packages (SDK first, with provenance). Versions that are already published are skipped, so a failed run can be re-run.
+The crates (`vault-math`, `vaultkit-strategy-interface`, `vault-conformance`) are released by the **Release** workflow (`.github/workflows/release.yml`), run by hand from the Actions tab. It runs the full CI first, then publishes the crates in dependency order. Versions that are already published are skipped, so a failed run can be re-run. It needs one repository secret, `CARGO_REGISTRY_TOKEN` (a crates.io API token with the `publish-new` and `publish-update` scopes), set under Settings → Secrets and variables → Actions.
 
-It needs two repository secrets, set under Settings → Secrets and variables → Actions:
-
-- `CARGO_REGISTRY_TOKEN`: a crates.io API token with the `publish-new` and `publish-update` scopes.
-- `NPM_TOKEN`: an npm granular access token with read and write access to the `@vaultkit-stellar` scope.
-
-The unscoped npm name `vaultkit` is taken, hence the `@vaultkit-stellar` scope. npm provenance needs the repository to be public.
+The TypeScript packages (`packages/sdk`, `packages/cli`) are not published to npm; they are marked `private` and used from a clone of the repository.

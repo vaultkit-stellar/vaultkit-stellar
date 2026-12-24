@@ -83,6 +83,9 @@ report.assert_passed();`}</code>
       </pre>
 
       <h2>Use it from code</h2>
+      <p>
+        The SDK lives in <code>packages/sdk</code> of the repository and is used from a clone; it is not published to npm.
+      </p>
       <pre>
         <code>{`import { Invoker, TESTNET, VaultClient, parseAmount } from "@vaultkit-stellar/sdk";
 

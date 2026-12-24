@@ -5,6 +5,8 @@
 transaction. **It is not an audit.** A clean report means the vault behaved
 as the standard describes for the inputs tried, nothing more.
 
+This package is not published to npm. Use it from a clone of the repository (a pnpm workspace); see below.
+
 ```sh
 vaultkit-check <vault-contract-id>          # human-readable report
 vaultkit-check <vault-contract-id> --json   # machine-readable

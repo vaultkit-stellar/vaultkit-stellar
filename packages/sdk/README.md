@@ -5,6 +5,8 @@ works with any SEP-56 vault for the standard functions, and adds VaultKit's
 management calls, the factory, the stream strategy, event decoding and
 read-only conformance checks.
 
+This package is not published to npm. Use it from a clone of the repository (a pnpm workspace); see below.
+
 Amounts are always `bigint` in the asset's smallest unit (7 decimals for XLM
 and USDC). The SDK never uses floating point.
 

@@ -13,7 +13,7 @@ All notable changes to this project are documented here. The format follows [Kee
 - Factory that deploys vaults and stream strategies and lists them.
 - `scripts/deploy-testnet.sh`: one-command testnet deployment with a smoke test; addresses and hashes in `deployments/testnet.json`.
 - `vault-conformance`: SEP-56 conformance kit for contract tests, proven against broken vaults.
-- `@vaultkit-stellar/sdk`: vault, factory, stream and token clients, events with RPC coverage, read-only checks.
-- `@vaultkit-stellar/cli`: `vaultkit-check`, a read-only checker for deployed vaults.
+- `@vaultkit-stellar/sdk` (workspace package, not on npm): vault, factory, stream and token clients, events with RPC coverage, read-only checks.
+- `@vaultkit-stellar/cli` (workspace package, not on npm): `vaultkit-check`, a read-only checker for deployed vaults.
 - Web app: vault list, vault page, creation wizard, deposit and withdraw with slippage protection, management controls, checker, portfolio and docs.
 - CI for Rust, TypeScript and browser tests; a daily live-testnet workflow.

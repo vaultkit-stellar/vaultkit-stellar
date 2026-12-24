@@ -36,7 +36,7 @@ Choices made while building VaultKit, with the reason for each. Newest decisions
 
 ## TypeScript
 
-24. **npm scope `@vaultkit-stellar`.** The name `vaultkit` is taken on npm.
+24. **Workspace names under `@vaultkit-stellar`.** The name `vaultkit` is taken on npm, so the TypeScript packages use this scope as their workspace names.
 25. **Amounts are `bigint` everywhere, parsing and formatting by string.** No floating point touches an amount. Charts convert to numbers only for drawing.
 26. **Reads simulate with a random throwaway source account.** No funded account is needed to browse.
 27. **Slippage protection by re-checking the preview.** Before signing, the app previews again and compares it with the quote the user saw, and also checks the simulated result of the prepared transaction. The tolerance defaults to 0.5%.
@@ -54,5 +54,6 @@ Choices made while building VaultKit, with the reason for each. Newest decisions
 
 34. **Testnet only, unaudited**, said in the README, the app banner and `deployments/testnet.json`.
 35. **Publishing waits for approval.** The maintainers approved publishing on 2026-12-22.
-36. **Releases run in GitHub Actions.** Registry tokens live only in repository secrets and are never handled by people or tools outside the workflow; the release re-runs CI before publishing and skips versions already on the registry.
+36. **Releases run in GitHub Actions.** The registry token lives only in repository secrets and is never handled by people or tools outside the workflow; the release re-runs CI before publishing and skips versions already on the registry.
 37. **Dependabot ignores `dtolnay/rust-toolchain` and `stellar/stellar-cli`.** Their tags are tool versions pinned on purpose, not action versions.
+38. **The npm packages are not published.** The maintainers chose on 2026-12-24 to skip npm for now. The SDK and CLI are marked `private` and used from the repository; the release workflow publishes only the crates.
