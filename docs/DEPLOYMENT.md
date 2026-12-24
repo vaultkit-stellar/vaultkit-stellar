@@ -39,7 +39,7 @@ E2E_RPC=record pnpm --filter web exec playwright test --project=ui --project=mob
 
 The app is static except for `/vaults/[id]`, and has no server-side state: browsers call Stellar RPC directly. It is meant for Vercel:
 
-- Root directory: `apps/web`; framework preset: Next.js; install command `pnpm install --frozen-lockfile`; build command `pnpm --filter @vaultkit-stellar/sdk build && pnpm --filter web build`.
+- Root directory: `apps/web`. The framework, install command and build command are in `apps/web/vercel.json` (Next.js; `pnpm install --frozen-lockfile`; build the SDK, then the app).
 - Environment variables: none needed. `NEXT_PUBLIC_RPC_URL` and `NEXT_PUBLIC_FACTORY_ID` can override the defaults (see `.env.example`). Never set `NEXT_PUBLIC_VK_TEST_WALLET` in production.
 
 The hosted demo has not been published yet; it needs the maintainers' Vercel account.
