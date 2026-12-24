@@ -8,6 +8,8 @@ Safe tokenized vaults for Stellar: SEP-56 vault contracts with pluggable strateg
 
 ## On testnet now
 
+**Live demo: [https://vaultkit-stellar.vercel.app](https://vaultkit-stellar.vercel.app)** (testnet; browsing needs no wallet, depositing needs a testnet wallet such as Freighter).
+
 All addresses come from `scripts/deploy-testnet.sh` and are recorded in [`deployments/testnet.json`](deployments/testnet.json).
 
 | Contract | Address |
@@ -21,8 +23,6 @@ The full flow has been run on testnet:
 
 - The deploy script's smoke test deposited 100 XLM, invested in the stream strategy, let rewards accrue, synced and redeemed **104.9999999 XLM**: [redeem transaction](https://stellar.expert/explorer/testnet/tx/2df47520d13e5695d3cc1f9a448eac87ed851447db48cb8260a11dcff6d6a149).
 - The live browser test created a new vault through the web app, deposited 100 XLM, invested, funded rewards, synced and withdrew **100.0081021 XLM**: [withdraw transaction](https://stellar.expert/explorer/testnet/tx/c6277cb3893a90376d161e26e24c733b5101452ed59e5561d048488e16f6f416).
-
-The hosted web demo is not published yet. Run it locally with the quick start below; it works without a wallet.
 
 ![Vault page of the demo XLM vault on testnet](docs/images/vault-page.png)
 

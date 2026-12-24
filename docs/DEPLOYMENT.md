@@ -42,7 +42,7 @@ The app is static except for `/vaults/[id]`, and has no server-side state: brows
 - Root directory: `apps/web`. The framework, install command and build command are in `apps/web/vercel.json` (Next.js; `pnpm install --frozen-lockfile`; build the SDK, then the app).
 - Environment variables: none needed. `NEXT_PUBLIC_RPC_URL` and `NEXT_PUBLIC_FACTORY_ID` can override the defaults (see `.env.example`). Never set `NEXT_PUBLIC_VK_TEST_WALLET` in production.
 
-The hosted demo has not been published yet; it needs the maintainers' Vercel account.
+The hosted demo is at https://vaultkit-stellar.vercel.app (Vercel project `vaultkit-stellar`, Node 22). It was deployed from `main` with the Vercel CLI. Until the Vercel GitHub integration is installed on the `vaultkit-stellar` organisation and connected to the project, redeploy by hand from a clean checkout: `vercel deploy --prod` with a `.vercel/project.json` that names the project. Once it is connected, every push to `main` deploys.
 
 ## Packages
 

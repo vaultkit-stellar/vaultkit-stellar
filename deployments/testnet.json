@@ -70,5 +70,11 @@
       "sync": "ed962a00caad43b3571964cf7a14befd6dae341a0d1356e1cdf45664a55aa317",
       "withdraw_all": "c6277cb3893a90376d161e26e24c733b5101452ed59e5561d048488e16f6f416"
     }
+  },
+  "webApp": {
+    "url": "https://vaultkit-stellar.vercel.app",
+    "host": "Vercel",
+    "deployedAt": "2026-12-24",
+    "commit": "4d2a6cb"
   }
 }

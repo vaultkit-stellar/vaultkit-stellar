@@ -32,6 +32,6 @@ _To be filled in by the maintainers._
 7. Architecture: https://github.com/vaultkit-stellar/vaultkit-stellar/blob/main/docs/ARCHITECTURE.md
 8. Design decisions: https://github.com/vaultkit-stellar/vaultkit-stellar/blob/main/docs/DECISIONS.md
 9. Starter issues: https://github.com/vaultkit-stellar/vaultkit-stellar/blob/main/docs/issues/README.md
-10. Conformance kit: https://github.com/vaultkit-stellar/vaultkit-stellar/blob/main/crates/vault-conformance/README.md
+10. Live demo (testnet): https://vaultkit-stellar.vercel.app
 
-The repository links work once the repository is public.
+The conformance kit is linked from the README.
