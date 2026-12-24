@@ -56,4 +56,4 @@ Choices made while building VaultKit, with the reason for each. Newest decisions
 35. **Publishing waits for approval.** The maintainers approved publishing on 2026-12-22.
 36. **Releases run in GitHub Actions.** The registry token lives only in repository secrets and is never handled by people or tools outside the workflow; the release re-runs CI before publishing and skips versions already on the registry.
 37. **Dependabot ignores `dtolnay/rust-toolchain` and `stellar/stellar-cli`.** Their tags are tool versions pinned on purpose, not action versions.
-38. **The npm packages are not published.** The maintainers chose on 2026-12-24 to skip npm for now. The SDK and CLI are marked `private` and used from the repository; the release workflow publishes only the crates.
+38. **The npm packages are not published.** The maintainers chose on 2026-12-24 to skip npm for now. The SDK and CLI are marked `private` and used from the repository; the release workflow publishes only the crates. Publishing later is tracked in issue #25.

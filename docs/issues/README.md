@@ -22,3 +22,4 @@ Each file is the text of one GitHub issue. The issues are open on GitHub; this t
 | 16 | [Alerts when a strategy change is proposed](16-strategy-change-alerts.md) | Medium | [#21](https://github.com/vaultkit-stellar/vaultkit-stellar/issues/21) |
 | 17 | [Support assets with other decimal counts in UI](17-other-decimals-ui.md) | Medium | [#22](https://github.com/vaultkit-stellar/vaultkit-stellar/issues/22) |
 | 18 | [Integration guide for wallets](18-wallet-integration-guide.md) | Medium | [#23](https://github.com/vaultkit-stellar/vaultkit-stellar/issues/23) |
+| 19 | [Publish the SDK and CLI to npm](19-publish-npm-packages.md) | Medium | [#25](https://github.com/vaultkit-stellar/vaultkit-stellar/issues/25) |
