@@ -1,11 +1,12 @@
 # vault-conformance
 
 A SEP-56 conformance kit for Soroban vaults. Add it as a dev-dependency and run
-it inside `cargo test`, before you deploy.
+it inside `cargo test`, before you deploy. The crate is not on crates.io yet, so
+depend on it from the repository:
 
 ```toml
 [dev-dependencies]
-vault-conformance = "0.1"
+vault-conformance = { git = "https://github.com/vaultkit-stellar/vaultkit-stellar" }
 soroban-sdk = { version = "28", features = ["testutils"] }
 ```
 

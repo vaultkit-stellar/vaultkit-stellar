@@ -46,6 +46,6 @@ The hosted demo has not been published yet; it needs the maintainers' Vercel acc
 
 ## Packages
 
-The crates (`vault-math`, `vaultkit-strategy-interface`, `vault-conformance`) are released by the **Release** workflow (`.github/workflows/release.yml`), run by hand from the Actions tab. It runs the full CI first, then publishes the crates in dependency order. Versions that are already published are skipped, so a failed run can be re-run. It needs one repository secret, `CARGO_REGISTRY_TOKEN` (a crates.io API token with the `publish-new` and `publish-update` scopes), set under Settings → Secrets and variables → Actions.
+The crates (`vault-math`, `vaultkit-strategy-interface`, `vault-conformance`) are released by the **Release** workflow (`.github/workflows/release.yml`), run by hand from the Actions tab. It runs the full CI first, then publishes the crates in dependency order. Versions that are already published are skipped, so a failed run can be re-run. It needs one repository secret, `CARGO_REGISTRY_TOKEN` (a crates.io API token with the `publish-new` and `publish-update` scopes), set under Settings → Secrets and variables → Actions. The crates have not been published yet; until they are, depend on them from the repository with a `git` dependency.
 
 The TypeScript packages (`packages/sdk`, `packages/cli`) are not published to npm; they are marked `private` and used from a clone of the repository.

@@ -23,3 +23,4 @@ Each file is the text of one GitHub issue. The issues are open on GitHub; this t
 | 17 | [Support assets with other decimal counts in UI](17-other-decimals-ui.md) | Medium | [#22](https://github.com/vaultkit-stellar/vaultkit-stellar/issues/22) |
 | 18 | [Integration guide for wallets](18-wallet-integration-guide.md) | Medium | [#23](https://github.com/vaultkit-stellar/vaultkit-stellar/issues/23) |
 | 19 | [Publish the SDK and CLI to npm](19-publish-npm-packages.md) | Medium | [#25](https://github.com/vaultkit-stellar/vaultkit-stellar/issues/25) |
+| 20 | [Publish the Rust crates to crates.io](20-publish-crates.md) | Medium | [#26](https://github.com/vaultkit-stellar/vaultkit-stellar/issues/26) |
